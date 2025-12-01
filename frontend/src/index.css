@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+
+/* Use a modern, minimal reset */
+* {
+  box-sizing: border-box;
+}
+
+/* Improves text rendering */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Set default font + full height */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: system-ui, Inter, sans-serif;
+}
+
+/* Remove scrollbars (optional — remove if needed) */
+html, body {
+  overflow-x: hidden;
+  overflow-y: hidden;   /* Block scrolling */
+}
