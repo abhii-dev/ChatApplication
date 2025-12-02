@@ -1,6 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
+import axios from 'axios';
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
+
+  const [name, setname] = useState("");
+  const [email, setemail] = useState("");
+  const [password, setpassword] = useState("");
+  const navigate = useNavigate();
+
+
+
+  const handleSubmit = async(e) =>{
+    e.preventDefault();
+    try{
+      const response = await axios.post(
+        `http://localhost:3000/api/auth/register`,
+        {name, email ,password},
+        { withCredentials: true}
+      );
+      window.alert("Registerd Successfully");
+      navigate("/profilepic")
+      console.log(response.data);
+
+    }catch(error){
+      console.error(error.message)
+      window.alert("Registration Failed")
+    }
+
+
+  }
   return (
     <div className="h-screen w-screen overflow-hidden flex items-center justify-center bg-linear-to-br from-[#eef1f6] to-[#d7dce3] px-4 relative">
 
@@ -23,42 +52,6 @@ const Register = () => {
           </p>
         </header>
 
-{/* Profile Photo Section - Bottom */}
-<div className="flex flex-col items-center pt-2 pb-4">
-
-  <div
-    className="
-      w-20 h-20 rounded-full 
-      border border-gray-300/50 
-      bg-white/50 backdrop-blur-xl 
-      shadow-sm 
-      flex items-center justify-center
-      overflow-hidden
-      mb-3
-    "
-  >
-    <img
-      src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
-      alt="default profile"
-      className="w-14 h-14 object-cover opacity-90"
-    />
-  </div>
-
-  <button
-    type="button"
-    className="
-      px-3 py-1.5 text-xs font-medium
-      rounded-lg
-      bg-white/70 backdrop-blur-lg
-      border border-gray-300/60
-      text-gray-700
-      hover:bg-white/90 hover:border-gray-400
-      transition
-    "
-  >
-    Upload Photo
-  </button>
-</div>
         {/* OAuth Buttons */}
         <div className="space-y-3 mb-6">
           {/* Google */}
@@ -104,12 +97,14 @@ const Register = () => {
         </div>
 
         {/* Form */}
-        <form className="space-y-5">
+        <form className="space-y-5" onSubmit={handleSubmit}>
 
           {/* Name */}
           <div>
             <label className="block text-sm font-medium text-gray-600" htmlFor="name">Name</label>
             <input
+              value={name}
+              onChange={(e)=> setname(e.target.value)}
               name="name"
               type="text"
               placeholder="Name"
@@ -128,6 +123,8 @@ const Register = () => {
           <div>
             <label className="block text-sm font-medium text-gray-600" htmlFor="email">Email</label>
             <input
+              value={email}
+              onChange={(e) => setemail(e.target.value)}
               name="email"
               type="email"
               placeholder="example@gmail.com"
@@ -146,6 +143,8 @@ const Register = () => {
           <div>
             <label className="block text-sm font-medium text-gray-600" htmlFor="password">Password</label>
             <input
+              value={password}
+              onChange={(e) => setpassword(e.target.value)}
               name="password"
               type="password"
               placeholder="••••••••"
@@ -162,7 +161,7 @@ const Register = () => {
 
           {/* Create Account Button */}
           <button
-            type="button"
+            type="submit"
             className="
               w-full py-3 rounded-xl font-semibold
               bg-gray-900 hover:bg-gray-800
@@ -173,6 +172,15 @@ const Register = () => {
             Create Account
           </button>
         </form>
+        <div>
+         <p className="text-center text-sm text-gray-600 mt-3"
+          onClick={() => navigate("/login")}>
+            Already have an account?{" "}
+            <span className="text-gray-900 font-medium hover:underline cursor-pointer">
+              Login
+            </span>
+          </p>
+        </div>
       </div>
     </div>
   );

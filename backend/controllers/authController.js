@@ -63,7 +63,7 @@ const registerUser = async(req, res) =>{
     }
 }
 
-//login USer
+//login User
 const loginUser = async(req, res) =>{
     try{
         const {email, password} = req.body;
